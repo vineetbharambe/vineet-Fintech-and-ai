@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vineet Bharambe | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── Reset & Base ─────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    :root {
+      --cream:    #faf7f2;
+      --blush:    #f0e8e0;
+      --sage:     #c8d8c8;
+      --lavender: #dcd4e8;
+      --dusty:    #e8d8d0;
+      --sky:      #d4e4f0;
+      --text:     #3a3530;
+      --muted:    #7a6e68;
+      --accent1:  #9b8ea0;   /* soft mauve */
+      --accent2:  #7a9e8c;   /* sage green */
+      --accent3:  #c4a882;   /* warm caramel */
+      --white:    #ffffff;
+      --shadow:   rgba(100,80,70,.10);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ─── Scroll-fade animation ────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── NAV ───────────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; width: 100%;
+      background: rgba(250,247,242,.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--blush);
+      z-index: 999;
+      padding: .9rem 2.5rem;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: .02em;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-size: .85rem; font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      transition: color .25s;
+    }
+    .nav-links a:hover { color: var(--accent1); }
+
+    /* ─── HERO ──────────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      background: linear-gradient(135deg, var(--lavender) 0%, var(--cream) 55%, var(--sage) 100%);
+      padding: 7rem 5rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    /* ─── TRADING CHART CANVAS ───────────────────────────────── */
+    #tradingChart {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      opacity: 0.09;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* decorative blobs */
+    #hero::before, #hero::after {
+      content: ''; position: absolute; border-radius: 50%; filter: blur(80px); opacity: .35;
+    }
+    #hero::before {
+      width: 420px; height: 420px;
+      background: var(--lavender);
+      top: -100px; left: -100px;
+    }
+    #hero::after {
+      width: 320px; height: 320px;
+      background: var(--sage);
+      bottom: -80px; right: -60px;
+    }
+
+    .hero-inner {
+      position: relative; z-index: 1;
+      width: 100%; max-width: 1080px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 3rem;
+    }
+    .hero-text { flex: 1; text-align: left; }
+
+    /* ─── PROFILE PHOTO ─────────────────────────────────────── */
+    .hero-photo-wrap {
+      flex-shrink: 0;
+      position: relative; z-index: 2;
+    }
+    .hero-photo-ring {
+      width: 300px; height: 360px;
+      border-radius: 60% 40% 55% 45% / 55% 45% 60% 40%;
+      background: linear-gradient(135deg, var(--lavender), var(--sage));
+      padding: 5px;
+      animation: morphRing 8s ease-in-out infinite;
+      box-shadow: 0 20px 60px rgba(155,142,160,.25), 0 8px 24px rgba(122,158,140,.15);
+    }
+    @keyframes morphRing {
+      0%,100% { border-radius: 60% 40% 55% 45% / 55% 45% 60% 40%; }
+      33%      { border-radius: 50% 50% 40% 60% / 40% 60% 50% 50%; }
+      66%      { border-radius: 40% 60% 60% 40% / 60% 40% 45% 55%; }
+    }
+    .hero-photo-ring img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: top;
+      border-radius: inherit;
+      display: block;
+    }
+    .hero-photo-wrap::before {
+      content: '';
+      position: absolute; width: 80px; height: 80px;
+      border-radius: 50%;
+      background: rgba(220,212,232,.55);
+      top: -20px; right: -20px;
+      z-index: -1;
+    }
+    .hero-photo-wrap::after {
+      content: '';
+      position: absolute; width: 50px; height: 50px;
+      border-radius: 50%;
+      background: rgba(200,216,200,.55);
+      bottom: 10px; left: -25px;
+      z-index: -1;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: var(--white);
+      border: 1px solid var(--lavender);
+      border-radius: 999px;
+      padding: .35rem 1.1rem;
+      font-size: .78rem; font-weight: 500;
+      color: var(--accent1);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-bottom: 1.4rem;
+    }
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 7vw, 5rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--text);
+      margin-bottom: .6rem;
+    }
+    .hero-subtitle {
+      font-size: 1.1rem; color: var(--muted); font-weight: 300;
+      margin-bottom: 1rem;
+    }
+    .hero-desc {
+      font-size: .97rem; color: var(--muted); max-width: 560px; margin: 0 auto 2.2rem;
+    }
+    .btn-row { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      padding: .75rem 1.9rem; border-radius: 999px;
+      font-size: .88rem; font-weight: 600;
+      text-decoration: none;
+      transition: transform .2s, box-shadow .2s;
+      letter-spacing: .03em;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px var(--shadow); }
+    .btn-primary {
+      background: var(--accent1); color: var(--white);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--accent2);
+      color: var(--accent2);
+    }
+    .btn-download {
+      background: transparent;
+      border: 1.5px solid var(--accent3);
+      color: var(--accent3);
+      display: inline-flex; align-items: center;
+    }
+    .btn-download:hover { background: rgba(196,168,130,.08); }
+
+    /* contact chips under hero */
+    .hero-contacts {
+      display: flex; flex-wrap: wrap; gap: .7rem; justify-content: center;
+      margin-top: 2.4rem;
+    }
+    .chip {
+      display: flex; align-items: center; gap: .4rem;
+      background: rgba(255,255,255,.65);
+      border: 1px solid rgba(200,180,170,.4);
+      border-radius: 999px;
+      padding: .32rem 1rem;
+      font-size: .8rem; color: var(--muted);
+      text-decoration: none;
+      transition: background .25s;
+    }
+    .chip:hover { background: var(--white); }
+    .chip svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+    /* ─── SECTION WRAPPER ───────────────────────────────────── */
+    section { padding: 5rem 2.5rem; max-width: 1080px; margin: 0 auto; }
+    .section-label {
+      font-size: .75rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: .12em;
+      color: var(--accent1); margin-bottom: .5rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 700; color: var(--text);
+      margin-bottom: 2.5rem;
+    }
+    .divider {
+      width: 48px; height: 3px; border-radius: 2px;
+      background: linear-gradient(90deg, var(--accent1), var(--accent2));
+      margin-bottom: 2.2rem;
+    }
+
+    /* ─── ABOUT ─────────────────────────────────────────────── */
+    #about { background: var(--white); border-radius: 24px; margin: 0 1.5rem; max-width: unset; }
+    .about-inner { max-width: 1080px; margin: 0 auto; padding: 5rem 2.5rem; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .about-text p { color: var(--muted); margin-bottom: 1rem; font-size: .97rem; }
+    .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+    .stat-card {
+      background: var(--cream);
+      border: 1px solid var(--blush);
+      border-radius: 16px; padding: 1.4rem 1.2rem;
+      text-align: center;
+    }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; font-weight: 700;
+      color: var(--accent1);
+    }
+    .stat-label { font-size: .8rem; color: var(--muted); margin-top: .2rem; }
+
+    /* ─── SKILLS ─────────────────────────────────────────────── */
+    #skills { background: linear-gradient(160deg, var(--lavender) 0%, var(--sky) 100%); border-radius: 24px; margin: 2rem 1.5rem; max-width: unset; }
+    .skills-inner { max-width: 1080px; margin: 0 auto; padding: 5rem 2.5rem; }
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px,1fr)); gap: 1.6rem; }
+    .skill-card {
+      background: rgba(255,255,255,.7);
+      border: 1px solid rgba(220,210,230,.6);
+      border-radius: 18px;
+      padding: 1.8rem 1.6rem;
+      backdrop-filter: blur(6px);
+      transition: transform .25s, box-shadow .25s;
+    }
+    .skill-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px var(--shadow); }
+    .skill-card-title {
+      font-weight: 600; font-size: .92rem;
+      color: var(--text); margin-bottom: 1rem;
+      display: flex; align-items: center; gap: .5rem;
+    }
+    .skill-card-title .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--accent1); flex-shrink: 0;
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .tag {
+      background: rgba(155,142,160,.12);
+      border: 1px solid rgba(155,142,160,.25);
+      border-radius: 999px;
+      padding: .25rem .75rem;
+      font-size: .78rem; color: var(--accent1); font-weight: 500;
+    }
+    .tag.green {
+      background: rgba(122,158,140,.12);
+      border-color: rgba(122,158,140,.25);
+      color: var(--accent2);
+    }
+    .tag.warm {
+      background: rgba(196,168,130,.12);
+      border-color: rgba(196,168,130,.25);
+      color: var(--accent3);
+    }
+
+    /* ─── EXPERIENCE ─────────────────────────────────────────── */
+    .timeline { display: flex; flex-direction: column; gap: 2rem; }
+    .tl-item { display: grid; grid-template-columns: 160px 1fr; gap: 2rem; }
+    .tl-date {
+      text-align: right; padding-top: .2rem;
+      font-size: .82rem; color: var(--muted); font-weight: 500;
+      white-space: nowrap;
+    }
+    .tl-body {
+      border-left: 2px solid var(--lavender);
+      padding-left: 1.6rem;
+      position: relative;
+    }
+    .tl-body::before {
+      content: ''; position: absolute;
+      left: -6px; top: .45rem;
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--accent1);
+      border: 2px solid var(--white);
+    }
+    .tl-org { font-size: .82rem; color: var(--accent2); font-weight: 600; text-transform: uppercase; letter-spacing: .07em; }
+    .tl-role { font-weight: 600; font-size: 1.05rem; color: var(--text); margin: .15rem 0 .6rem; }
+    .tl-bullets { list-style: none; }
+    .tl-bullets li {
+      font-size: .9rem; color: var(--muted);
+      padding: .22rem 0 .22rem 1.1rem;
+      position: relative;
+    }
+    .tl-bullets li::before {
+      content: '→'; position: absolute; left: 0;
+      color: var(--accent1); font-size: .82rem;
+    }
+
+    /* ─── PROJECTS ───────────────────────────────────────────── */
+    #projects { background: var(--dusty); border-radius: 24px; margin: 2rem 1.5rem; max-width: unset; }
+    .projects-inner { max-width: 1080px; margin: 0 auto; padding: 5rem 2.5rem; }
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px,1fr)); gap: 1.6rem; }
+    .proj-card {
+      background: var(--white);
+      border-radius: 18px;
+      padding: 1.8rem 1.6rem;
+      border: 1px solid rgba(200,180,170,.3);
+      transition: transform .25s, box-shadow .25s;
+      display: flex; flex-direction: column; gap: .8rem;
+    }
+    .proj-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px var(--shadow); }
+    .proj-year {
+      font-size: .75rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: .1em;
+      color: var(--accent3);
+    }
+    .proj-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 600; color: var(--text); }
+    .proj-desc { font-size: .88rem; color: var(--muted); flex: 1; }
+
+    /* ─── EDUCATION ──────────────────────────────────────────── */
+    .edu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px,1fr)); gap: 1.6rem; }
+    .edu-card {
+      background: linear-gradient(135deg, var(--white) 0%, var(--lavender) 100%);
+      border: 1px solid rgba(220,210,230,.5);
+      border-radius: 20px;
+      padding: 2rem 1.8rem;
+      transition: transform .25s, box-shadow .25s;
+    }
+    .edu-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px var(--shadow); }
+    .edu-degree { font-family: 'Playfair Display', serif; font-size: 1.08rem; font-weight: 600; color: var(--text); margin-bottom: .3rem; }
+    .edu-school { font-size: .88rem; font-weight: 600; color: var(--accent2); margin-bottom: .2rem; }
+    .edu-location { font-size: .82rem; color: var(--muted); }
+    .edu-year {
+      display: inline-block; margin-top: .8rem;
+      background: rgba(155,142,160,.15);
+      border-radius: 999px; padding: .2rem .8rem;
+      font-size: .78rem; color: var(--accent1); font-weight: 600;
+    }
+
+    /* ─── CONTACT ────────────────────────────────────────────── */
+    #contact { background: linear-gradient(135deg, var(--sage) 0%, var(--lavender) 100%); border-radius: 24px; margin: 2rem 1.5rem 4rem; max-width: unset; }
+    .contact-inner { max-width: 700px; margin: 0 auto; padding: 5rem 2.5rem; text-align: center; }
+    .contact-inner .section-title { margin-bottom: 1rem; }
+    .contact-inner p { color: var(--muted); font-size: .97rem; margin-bottom: 2rem; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
+    .contact-link {
+      display: flex; align-items: center; gap: .5rem;
+      background: var(--white);
+      border-radius: 12px; padding: .9rem 1.4rem;
+      font-size: .88rem; font-weight: 500;
+      color: var(--text); text-decoration: none;
+      transition: transform .2s, box-shadow .2s;
+      border: 1px solid rgba(200,200,220,.4);
+    }
+    .contact-link:hover { transform: translateY(-3px); box-shadow: 0 10px 28px var(--shadow); }
+    .contact-link svg { width: 18px; height: 18px; color: var(--accent1); }
+
+    /* ─── FOOTER ─────────────────────────────────────────────── */
+    footer {
+      text-align: center;
+      padding: 1.6rem;
+      font-size: .78rem;
+      color: var(--muted);
+      border-top: 1px solid var(--blush);
+    }
+
+    /* ─── RESPONSIVE ─────────────────────────────────────────── */
+    @media (max-width: 700px) {
+      nav { padding: .8rem 1.2rem; }
+      .nav-links { gap: 1rem; }
+      #hero { padding: 6rem 1.5rem 3rem; }
+      .hero-inner { flex-direction: column-reverse; text-align: center; gap: 2rem; }
+      .hero-text { text-align: center; }
+      .hero-photo-ring { width: 200px; height: 240px; }
+      .btn-row { justify-content: center; }
+      .hero-contacts { justify-content: center; }
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .tl-item { grid-template-columns: 1fr; gap: .3rem; }
+      .tl-date { text-align: left; }
+      section, .about-inner, .skills-inner, .projects-inner, .contact-inner { padding: 3rem 1.2rem; }
+      #about, #skills, #projects, #contact { margin: 1.2rem .6rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════ NAV ══════════ -->
+<nav>
+  <span class="nav-logo">VB</span>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ══════════ HERO ══════════ -->
+<section id="hero">
+  <!-- Live trading chart background -->
+  <canvas id="tradingChart"></canvas>
+  <div class="hero-inner">
+
+    <!-- Left: Text -->
+    <div class="hero-text">
+      <div class="hero-badge reveal">MBA · FinTech · AI</div>
+      <h1 class="reveal">Vineet<br/>Bharambe</h1>
+      <p class="hero-subtitle reveal">Financial Analyst &amp; Business Strategist</p>
+      <p class="hero-desc reveal">
+        MBA student with a strong interest in financial markets, an analytical mindset,
+        and a keen eye for market research — turning data into decisions.
+      </p>
+      <div class="btn-row reveal">
+        <a href="#contact" class="btn btn-primary">Get in Touch</a>
+        <a href="#projects" class="btn btn-outline">View Projects</a>
+        <a href="Vineet_Bharambe_Resume.docx" download="Vineet_Bharambe_Resume.docx" class="btn btn-download">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="vertical-align:middle;margin-right:.35rem"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download Resume
+        </a>
+      </div>
+      <div class="hero-contacts reveal">
+        <a class="chip" href="mailto:vineetbharambe88765@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          vineetbharambe88765@gmail.com
+        </a>
+        <a class="chip" href="tel:+917710304354">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.63 3.42 2 2 0 0 1 3.6 1.21h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.81a16 16 0 0 0 6.29 6.29l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          +91 77103 04354
+        </a>
+        <a class="chip" href="https://www.linkedin.com/in/vineet-bharambe/" target="_blank">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          LinkedIn
+        </a>
+      </div>
+    </div>
+
+    <!-- Right: Photo -->
+    <div class="hero-photo-wrap reveal">
+      <div class="hero-photo-ring">
+        <img src="photo.jpg" alt="Vineet Bharambe" />
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════ ABOUT ══════════ -->
+<div id="about">
+  <div class="about-inner">
+    <div class="reveal">
+      <p class="section-label">Who I Am</p>
+      <h2 class="section-title">About Me</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>
+          I'm a driven MBA student specialising in <strong>FinTech and Artificial Intelligence</strong>,
+          passionate about bridging the gap between financial analysis and technology.
+        </p>
+        <p>
+          My background spans market research, financial modelling, data-driven strategy,
+          and community management — giving me a holistic view of modern business.
+        </p>
+        <p>
+          I thrive in collaborative environments, bringing analytical rigour and fresh
+          perspectives to every challenge I encounter.
+        </p>
+      </div>
+      <div class="about-stats reveal">
+        <div class="stat-card">
+          <div class="stat-num">2+</div>
+          <div class="stat-label">Internships Completed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">3+</div>
+          <div class="stat-label">Projects Delivered</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">MBA</div>
+          <div class="stat-label">FinTech &amp; AI</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">BBA</div>
+          <div class="stat-label">Business Administration</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ SKILLS ══════════ -->
+<div id="skills">
+  <div class="skills-inner">
+    <div class="reveal">
+      <p class="section-label">What I Bring</p>
+      <h2 class="section-title">Skills &amp; Tools</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="skills-grid">
+
+      <div class="skill-card reveal">
+        <div class="skill-card-title">
+          <span class="dot"></span> Tools &amp; Platforms
+        </div>
+        <div class="skill-tags">
+          <span class="tag">Microsoft Excel</span>
+          <span class="tag">Pivot Tables</span>
+          <span class="tag">Financial Modelling</span>
+          <span class="tag">PowerPoint</span>
+          <span class="tag">Power BI</span>
+          <span class="tag">Python</span>
+          <span class="tag">ChatGPT</span>
+          <span class="tag">Claude</span>
+          <span class="tag">Copilot</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-card-title">
+          <span class="dot" style="background:var(--accent2)"></span> Technical Skills
+        </div>
+        <div class="skill-tags">
+          <span class="tag green">Financial Statement Analysis</span>
+          <span class="tag green">Ratio Analysis</span>
+          <span class="tag green">Budgeting &amp; Forecasting</span>
+          <span class="tag green">Variance Analysis</span>
+          <span class="tag green">Comparable Company Analysis</span>
+          <span class="tag green">AI-Enabled Finance</span>
+          <span class="tag green">Account Reconciliation</span>
+          <span class="tag green">Spend Analysis</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-card-title">
+          <span class="dot" style="background:var(--accent3)"></span> Power Skills
+        </div>
+        <div class="skill-tags">
+          <span class="tag warm">Leadership</span>
+          <span class="tag warm">Communication</span>
+          <span class="tag warm">Analytical Thinking</span>
+          <span class="tag warm">Problem Solving</span>
+          <span class="tag warm">Team Camaraderie</span>
+          <span class="tag warm">Cross-functional Collaboration</span>
+          <span class="tag warm">Persistent</span>
+          <span class="tag warm">Cognizant</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ EXPERIENCE ══════════ -->
+<section id="experience">
+  <div class="reveal">
+    <p class="section-label">Career Journey</p>
+    <h2 class="section-title">Internships</h2>
+    <div class="divider"></div>
+  </div>
+
+  <div class="timeline">
+
+    <div class="tl-item reveal">
+      <div class="tl-date">Jun 2025 – Jul 2025</div>
+      <div class="tl-body">
+        <div class="tl-org">Bhandhan of Dreams</div>
+        <div class="tl-role">Management &amp; Operations</div>
+        <ul class="tl-bullets">
+          <li>Managed daily operations to ensure smooth workflow and team efficiency.</li>
+          <li>Optimised processes through problem-solving and analytical thinking.</li>
+          <li>Maintained effective internal communication across the team.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-date">Apr 2024 – Jul 2024</div>
+      <div class="tl-body">
+        <div class="tl-org">GER Foundation</div>
+        <div class="tl-role">Community Manager</div>
+        <ul class="tl-bullets">
+          <li>Managed social media presence to boost brand visibility and audience engagement.</li>
+          <li>Collaborated with cross-functional teams to optimise marketing efforts.</li>
+          <li>Resolved customer complaints and inquiries with efficiency and empathy.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════ PROJECTS ══════════ -->
+<div id="projects">
+  <div class="projects-inner">
+    <div class="reveal">
+      <p class="section-label">Portfolio</p>
+      <h2 class="section-title">Projects</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="projects-grid">
+
+      <div class="proj-card reveal">
+        <div class="proj-year">2025 · Research</div>
+        <div class="proj-title">Consumer Preferences for Packaged Drinking Water</div>
+        <div class="proj-desc">
+          Conducted a comprehensive market study on consumer awareness, buying behaviour,
+          and brand preferences — identifying price, brand trust, and packaging as the
+          key purchase drivers. Authored a formal research paper on findings.
+        </div>
+      </div>
+
+      <div class="proj-card reveal">
+        <div class="proj-year">2025 · Leadership</div>
+        <div class="proj-title">Consumer Hub — College Event</div>
+        <div class="proj-desc">
+          Led a 5-member team to operate a live sales stall at a college event.
+          Applied strategic selling techniques to maximise audience engagement and revenue
+          generation under real-world market conditions.
+        </div>
+      </div>
+
+      <div class="proj-card reveal">
+        <div class="proj-year">2024 · Field Research</div>
+        <div class="proj-title">Youth Migration Trends — Bopari Kalan</div>
+        <div class="proj-desc">
+          Led a 5-member team conducting on-ground surveys to understand the reasons
+          behind youth emigration from the local community. Gathered, structured, and
+          analysed qualitative insights from respondents.
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ EDUCATION ══════════ -->
+<section id="education">
+  <div class="reveal">
+    <p class="section-label">Academic Background</p>
+    <h2 class="section-title">Education</h2>
+    <div class="divider"></div>
+  </div>
+  <div class="edu-grid">
+    <div class="edu-card reveal">
+      <div class="edu-degree">Master of Business Administration</div>
+      <div class="edu-school">Lovely Professional University</div>
+      <div class="edu-location">Phagwara, Punjab</div>
+      <span class="edu-year">2026 – Present</span>
+      <div style="margin-top:.7rem; font-size:.82rem; color:var(--accent1); font-weight:500;">
+        Specialisation: FinTech &amp; Artificial Intelligence
+      </div>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-degree">Bachelor of Business Administration</div>
+      <div class="edu-school">PCTE Group of Institutes</div>
+      <div class="edu-location">Ludhiana, Punjab</div>
+      <span class="edu-year">2023 – 2026</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CONTACT ══════════ -->
+<div id="contact">
+  <div class="contact-inner">
+    <div class="reveal">
+      <p class="section-label">Let's Connect</p>
+      <h2 class="section-title">Get in Touch</h2>
+      <div class="divider" style="margin: 0 auto 1.5rem;"></div>
+    </div>
+    <p class="reveal">
+      Open to internships, collaborative projects, and finance &amp; strategy roles.
+      Feel free to reach out — I'd love to connect!
+    </p>
+    <div class="contact-links reveal">
+      <a class="contact-link" href="mailto:vineetbharambe88765@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Email Me
+      </a>
+      <a class="contact-link" href="tel:+917710304354">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.63 3.42 2 2 0 0 1 3.6 1.21h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.81a16 16 0 0 0 6.29 6.29l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Call Me
+      </a>
+      <a class="contact-link" href="https://www.linkedin.com/in/vineet-bharambe/" target="_blank">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <p>© 2026 Vineet Bharambe · Crafted with care</p>
+</footer>
+
+<!-- ══════════ SCROLL REVEAL ══════════ -->
+<script>
+  const observer = new IntersectionObserver(
+    entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } }),
+    { threshold: 0.12 }
+  );
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+<!-- ══════════ TRADING CHART BG ══════════ -->
+<script>
+(function () {
+  const canvas = document.getElementById('tradingChart');
+  const ctx    = canvas.getContext('2d');
+
+  const CANDLE_W   = 14;
+  const CANDLE_GAP = 6;
+  const SLOT       = CANDLE_W + CANDLE_GAP;
+  const SCROLL_SPX = 0.6;
+  const PRICE_VOL  = 18;
+  const MA_LEN     = 14;
+
+  let W, H, numCandles;
+  let candles = [];
+  let offset  = 0;
+  let liveHigh = 0, liveLow = 0;
+  let growing  = 0;
+
+  function resize() {
+    W = canvas.offsetWidth;
+    H = canvas.offsetHeight;
+    canvas.width  = W;
+    canvas.height = H;
+    numCandles = Math.ceil(W / SLOT) + 8;
+    if (candles.length < numCandles) seedCandles();
+  }
+
+  function seedCandles() {
+    let price = 480;
+    while (candles.length < numCandles + 10) {
+      candles.push(makeCandle(price));
+      price = candles[candles.length - 1].c;
+    }
+  }
+
+  function makeCandle(prevClose) {
+    const change   = (Math.random() - 0.48) * PRICE_VOL;
+    const o        = prevClose;
+    const c        = Math.max(200, o + change);
+    const h        = Math.max(o, c) + Math.random() * 10;
+    const l        = Math.min(o, c) - Math.random() * 10;
+    const vol      = Math.random();
+    return { o, h, l, c, vol };
+  }
+
+  function getMA(arr, end) {
+    const start = Math.max(0, end - MA_LEN + 1);
+    const slice = arr.slice(start, end + 1);
+    return slice.reduce((s, cd) => s + (cd.o + cd.c) / 2, 0) / slice.length;
+  }
+
+  function py(price) {
+    const pad = H * 0.12;
+    return pad + (1 - (price - liveLow) / (liveHigh - liveLow)) * (H - pad * 2);
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+
+    /* LEFT → RIGHT: offset grows, candles drift right,
+       new candle prepended (spawns on left edge)          */
+    offset += SCROLL_SPX;
+    if (offset >= SLOT) {
+      offset -= SLOT;
+      if (candles.length > numCandles + 4) candles.pop();
+      candles.unshift(makeCandle(candles[0].o));
+    }
+    growing = offset / SLOT;
+
+    /* price range */
+    liveHigh = -Infinity; liveLow = Infinity;
+    candles.forEach(cd => {
+      if (cd.h > liveHigh) liveHigh = cd.h;
+      if (cd.l < liveLow)  liveLow  = cd.l;
+    });
+    const rPad = (liveHigh - liveLow) * 0.1;
+    liveHigh += rPad; liveLow -= rPad;
+
+    /* horizontal grid — edge to edge */
+    ctx.strokeStyle = 'rgba(60,50,80,0.4)';
+    ctx.lineWidth   = 0.5;
+    ctx.setLineDash([4, 8]);
+    for (let i = 1; i < 5; i++) {
+      const y = (H / 5) * i;
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+    }
+    ctx.setLineDash([]);
+
+    /* vertical grid — anchored so it covers from x=0 to x=W */
+    ctx.strokeStyle = 'rgba(60,50,80,0.2)';
+    ctx.lineWidth   = 0.5;
+    const vAnchor = offset % (SLOT * 5);
+    for (let x = vAnchor - SLOT * 5; x <= W + SLOT; x += SLOT * 5) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+    }
+
+    /* MA line */
+    ctx.beginPath();
+    ctx.strokeStyle = 'rgba(122,100,180,0.9)';
+    ctx.lineWidth   = 1.8;
+    ctx.lineJoin    = 'round';
+    let started = false;
+    candles.forEach((cd, i) => {
+      const x = offset + i * SLOT + CANDLE_W / 2;
+      if (x < -SLOT || x > W + SLOT) return;
+      const y = py(getMA(candles, i));
+      if (!started) { ctx.moveTo(x, y); started = true; }
+      else ctx.lineTo(x, y);
+    });
+    ctx.stroke();
+
+    /* candlesticks */
+    candles.forEach((cd, i) => {
+      const x = offset + i * SLOT;
+      if (x < -SLOT || x > W + SLOT) return;
+
+      const bull  = cd.c >= cd.o;
+      const isNew = i === 0;
+      const drawC = isNew ? cd.o + (cd.c - cd.o) * growing : cd.c;
+
+      const bodyTop = py(Math.max(cd.o, drawC));
+      const bodyBot = py(Math.min(cd.o, drawC));
+      const bodyH   = Math.max(1, bodyBot - bodyTop);
+      const cx      = x + CANDLE_W / 2;
+
+      /* wick */
+      ctx.strokeStyle = bull ? 'rgba(80,160,120,0.9)' : 'rgba(190,80,100,0.9)';
+      ctx.lineWidth   = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(cx, py(cd.h));
+      ctx.lineTo(cx, py(cd.l));
+      ctx.stroke();
+
+      /* body */
+      ctx.fillStyle = bull ? 'rgba(90,175,130,0.85)' : 'rgba(200,90,110,0.85)';
+      ctx.fillRect(x, bodyTop, CANDLE_W, bodyH);
+
+      /* body border */
+      ctx.strokeStyle = bull ? 'rgba(60,140,100,0.9)' : 'rgba(165,60,80,0.9)';
+      ctx.lineWidth   = 0.8;
+      ctx.strokeRect(x, bodyTop, CANDLE_W, bodyH);
+    });
+
+    /* volume bars — stable per-candle value, edge to edge */
+    candles.forEach((cd, i) => {
+      const x = offset + i * SLOT;
+      if (x < -SLOT || x > W + SLOT) return;
+      const bull   = cd.c >= cd.o;
+      const maxVol = H * 0.12;
+      const vol    = cd.vol * maxVol * 0.6 + maxVol * 0.1;
+      ctx.fillStyle = bull ? 'rgba(90,175,130,0.3)' : 'rgba(200,90,110,0.3)';
+      ctx.fillRect(x, H - vol, CANDLE_W, vol);
+    });
+
+    requestAnimationFrame(draw);
+  }
+
+  resize();
+  window.addEventListener('resize', resize);
+  draw();
+})();
+</script>
+
+</body>
+</html>
